@@ -1,4 +1,15 @@
 /* Homepage only: the existing Forest Mist palette and shared navigation stay in place. */
+.hero-living .cooperation-facts { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px; width:100%; margin:28px 0 0; padding:0; color:#194b36; }
+.cooperation-facts>div { min-width:0; border-top:1px solid #008e9070; padding-top:18px; }
+.hero-living .cooperation-facts dt { color:#008e90; }
+.hero-living .cooperation-facts dd { color:#000; }
+.cooperation-facts dt { display:flex; align-items:center; min-height:64px; margin:0 0 10px; font-size:clamp(32px,3.6vw,52px); font-weight:600; line-height:1.12; letter-spacing:-.04em; }
+.cooperation-facts dt.fact-words { font-size:clamp(23px,2.4vw,34px); letter-spacing:-.025em; }
+.cooperation-facts dd { margin:0; font-size:15px; line-height:1.55; text-wrap:pretty; }
+.cooperation-facts dd strong { display:block; font-size:inherit; font-weight:400; }
+.cooperation-facts dd span { display:block; margin-top:6px; font-size:12px; }
+@media(min-width:601px) and (max-width:1000px){.hero-living .cooperation-facts{gap:18px;margin-top:26px}.cooperation-facts dt{font-size:29px;min-height:52px}.cooperation-facts dt.fact-words{font-size:23px}.cooperation-facts dd{font-size:13px}}
+@media(max-width:600px){.hero-living .cooperation-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;margin-top:0}.cooperation-facts>div{padding-top:14px}.cooperation-facts dt{font-size:32px;min-height:48px;margin-bottom:8px}.cooperation-facts dt.fact-words{font-size:25px}.cooperation-facts dd{font-size:14px}}
 body.bonsai-dna.bonsai-shared-home .hero.hero-living {
   display:grid!important;
   grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
