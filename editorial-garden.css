@@ -145,3 +145,6 @@ body.tree-about .book-copy p:not(.certificate-provider) { color:#587168; font-si
 body.tree-about .book-link { display:inline-flex; min-height:34px; align-items:center; margin-top:3px; border-bottom:1px solid #987044; color:#0b6757; font-size:13px; font-weight:700; }
 body.tree-about .book-link:focus-visible { outline:2px solid #0b6757; outline-offset:5px; }
 @media(max-width:760px) { body.tree-about .about-certifications,.tree-about .about-author-work { width:86vw; } body.tree-about .about-certifications .page-section-head,.tree-about .about-author-work .page-section-head { grid-template-columns:1fr; gap:8px; } body.tree-about .certificate-gallery,.tree-about .book-feature { grid-template-columns:1fr; } body.tree-about .certificate-frame { grid-template-columns:1fr; gap:12px; } body.tree-about .certificate-preview { width:min(176px,100%); } body.tree-about .certificate-preview img { height:auto; } body.tree-about .book-feature { gap:18px; max-width:360px; } body.tree-about .book-copy { text-align:center; } }
+
+/* Keep tablet previews readable rather than shrinking desktop pages into thumbnails. */
+@media (min-width:601px) and (max-width:900px){body.bonsai-dna.editorial-portfolio .garden-project{grid-template-columns:minmax(0,1fr)}body.bonsai-dna.editorial-portfolio .garden-project-media{width:min(100%,540px);justify-self:center;order:2}}

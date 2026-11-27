@@ -3,6 +3,9 @@ export async function onRequest(context) {
   if (["/uslugi", "/uslugi/", "/uslugi.html", "/dla-biznesu", "/dla-biznesu.html"].includes(url.pathname)) {
     return Response.redirect(new URL("/#services", url), 301);
   }
+  if (["/cennik", "/cennik/", "/cennik.html", "/koszt-strony-internetowej", "/koszt-strony-internetowej.html"].includes(url.pathname)) {
+    return Response.redirect(new URL("/kontakt", url), 301);
+  }
   const response = await context.next();
   const cookie = context.request.headers.get("Cookie") || "";
 

@@ -17,12 +17,7 @@
     <image:image><image:loc>https://itbonsai.pl/assets/seamonk-gallery-4.webp</image:loc><image:title>SeaMonk — responsywny projekt strony</image:title></image:image>
   </url>
   <url><loc>https://itbonsai.pl/cafe-app</loc><image:image><image:loc>https://itbonsai.pl/assets/cafe-app-mockup.jpg</image:loc><image:title>Cafe App — projekt aplikacji dla kawiarni</image:title></image:image></url>
-  <url>
-    <loc>https://itbonsai.pl/cennik</loc>
-    <image:image><image:loc>https://itbonsai.pl/assets/bonsai-business-pine.webp</image:loc><image:title>Pakiet strony internetowej dla firmy</image:title></image:image>
-    <image:image><image:loc>https://itbonsai.pl/assets/bonsai-seo-spruce.webp</image:loc><image:title>Pakiet SEO i widoczności</image:title></image:image>
-    <image:image><image:loc>https://itbonsai.pl/assets/bonsai-pricing-copper-maple.webp</image:loc><image:title>Cennik usług BonsAI Studio</image:title></image:image>
-  </url>
+
   <url>
     <loc>https://itbonsai.pl/o-nas</loc>
     <image:image><image:loc>https://itbonsai.pl/assets/jakub-mieroslawski.jpg</image:loc><image:title>Jakub Mierosławski — założyciel BonsAI Studio</image:title></image:image>

@@ -4,7 +4,7 @@ function fitPortfolioPreview(panel) {
     const frame = panel.querySelector('iframe');
     const width = panel.clientWidth;
     if (!frame || !width) return;
-    const mobile = window.matchMedia('(max-width:600px)').matches;
+    const mobile = window.matchMedia('(max-width:900px)').matches;
     const viewportWidth = mobile ? 390 : 1440;
     const viewportHeight = mobile ? 780 : 900;
     const scale = width / viewportWidth;

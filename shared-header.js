@@ -65,11 +65,11 @@
  }
  // One header dictionary serves desktop, sticky and compact navigation.
  const headerCopy={
-  pl:{nav:['Start','Usługi','Cennik','Portfolio','O nas','Kontakt'],analysis:'Bezpłatna analiza',consultation:'Bezpłatna konsultacja',home:'BonsAI Studio — strona główna',navigation:'Główna nawigacja',open:'Otwórz menu',close:'Zamknij menu',language:'Wybór języka',openLanguage:'Otwórz wybór języka',closeLanguage:'Zamknij wybór języka',polish:'Polski',logo:'Logo BonsAI Studio'},
-  en:{nav:['Home','Services','Pricing','Portfolio','About','Contact'],analysis:'Free Website Analysis',consultation:'Free Consultation',home:'BonsAI Studio — home',navigation:'Main navigation',open:'Open menu',close:'Close menu',language:'Language selection',openLanguage:'Open language selection',closeLanguage:'Close language selection',polish:'Polish',logo:'BonsAI Studio logo'}
+  pl:{nav:['Start','Usługi','Portfolio','O nas','Kontakt'],analysis:'Bezpłatna analiza',consultation:'Bezpłatna konsultacja',home:'BonsAI Studio — strona główna',navigation:'Główna nawigacja',open:'Otwórz menu',close:'Zamknij menu',language:'Wybór języka',openLanguage:'Otwórz wybór języka',closeLanguage:'Zamknij wybór języka',polish:'Polski',logo:'Logo BonsAI Studio'},
+  en:{nav:['Home','Services','Portfolio','About','Contact'],analysis:'Free Website Analysis',consultation:'Free Consultation',home:'BonsAI Studio — home',navigation:'Main navigation',open:'Open menu',close:'Close menu',language:'Language selection',openLanguage:'Open language selection',closeLanguage:'Close language selection',polish:'Polish',logo:'BonsAI Studio logo'}
  };
- headerCopy.ja={nav:['ホーム','サービス','料金','制作実績','私たちについて','お問い合わせ'],home:'BonsAI Studio — ホーム',navigation:'メインナビゲーション',open:'メニューを開く',close:'メニューを閉じる',language:'言語を選択',openLanguage:'言語選択を開く',closeLanguage:'言語選択を閉じる',polish:'ポーランド語',logo:'BonsAI Studio ロゴ'};
- const routes=['/','/#services','/cennik','/realizacje','/o-nas','/kontakt'];
+ headerCopy.ja={nav:['ホーム','サービス','制作実績','私たちについて','お問い合わせ'],home:'BonsAI Studio — ホーム',navigation:'メインナビゲーション',open:'メニューを開く',close:'メニューを閉じる',language:'言語を選択',openLanguage:'言語選択を開く',closeLanguage:'言語選択を閉じる',polish:'ポーランド語',logo:'BonsAI Studio ロゴ'};
+ const routes=['/','/#services','/realizacje','/o-nas','/kontakt'];
  const setAttribute=(e,key,value)=>{if(e&&e.getAttribute(key)!==value)e.setAttribute(key,value);};
  const setText=(e,value)=>{
   if(!e)return;

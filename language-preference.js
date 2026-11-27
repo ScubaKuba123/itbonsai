@@ -1,6 +1,4 @@
-/* Stable Polish canonical content for search engines and first-time visitors.
-   Preserve explicit PL/EN/JA preferences saved in localStorage.
-   Do not pick a language from IP, country cookies or user-agent. */
+/* Country selects first-visit language; an explicit choice always wins. */
 (() => {
   const supported = new Set(['pl','en','ja']);
   function initial() {
@@ -10,7 +8,8 @@
     } catch (_) {
       // Storage can be unavailable to bots or privacy-conscious browsers.
     }
-    return 'pl';
+    const country = document.cookie.match(/(?:^|;\s*)bonsai-country=([^;]+)/)?.[1];
+    return country === 'PL' ? 'pl' : country === 'JP' ? 'ja' : 'en';
   }
   window.BonsaiLocale={initial};
   document.documentElement.lang=initial();

@@ -109,7 +109,7 @@ async function run() {
   assert(!wildcard.some(r=>r.key==='disallow'&&r.value==='/'),'Wildcard blocks entire site');
   if (live) {
     const alias=await fetch(origin+'/koszt-strony-internetowej',{redirect:'manual'});
-    assert.equal(alias.status,301); assert.equal(new URL(alias.headers.get('location'),origin).pathname,'/cennik');
+    assert.equal(alias.status,301); assert.equal(new URL(alias.headers.get('location'),origin).pathname,'/kontakt');
     const missing=await fetch(origin+'/seo-audit-not-found/check',{redirect:'manual'});
     assert.equal(missing.status,404);assert(/noindex/.test(meta(await missing.text(),'robots')));
   }

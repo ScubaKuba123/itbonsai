@@ -19,9 +19,9 @@ function detect({cookie='',saved=null,blocked=false}={}){
   vm.runInNewContext(preference,{window,document,localStorage},{timeout:1000});
   return {lang:document.documentElement.lang,initial:window.BonsaiLocale.initial()};
 }
-test('Polish remains canonical for new users across geographic locations',()=>{
+test('Country selects the first-visit UI language without changing canonical HTML',()=>{
   for(const country of ['PL','US','JP','DE']){
-    assert.deepEqual(detect({cookie:'bonsai-country='+country}),{lang:'pl',initial:'pl'});
+    assert.deepEqual(detect({cookie:'bonsai-country='+country}),{lang:country==='PL'?'pl':country==='JP'?'ja':'en',initial:country==='PL'?'pl':country==='JP'?'ja':'en'});
   }
 });
 test('Explicit visitor language preference persists',()=>{
@@ -29,9 +29,9 @@ test('Explicit visitor language preference persists',()=>{
     assert.deepEqual(detect({cookie:'bonsai-country=US',saved:lang}),{lang,initial:lang});
   }
 });
-test('Invalid language or blocked storage falls back to Polish',()=>{
-  assert.equal(detect({saved:'xx'}).lang,'pl');
-  assert.equal(detect({blocked:true,cookie:'bonsai-country=US'}).lang,'pl');
+test('Invalid language or blocked storage uses country fallback',()=>{
+  assert.equal(detect({saved:'xx'}).lang,'en');
+  assert.equal(detect({blocked:true,cookie:'bonsai-country=US'}).lang,'en');
 });
 test('All locale implementations avoid geographic English fallback',()=>{
   const i18n=read('i18n.js');
@@ -44,19 +44,19 @@ test('HTML references freshly versioned locale assets',()=>{
   const pages=fs.readdirSync(root).filter(name=>name.endsWith('.html'));
   for(const page of pages){
     const html=read(page);
-    if(html.includes('language-preference.js'))assert.match(html,/language-preference\.js\?v=seo-way-20261116/,page);
+    if(html.includes('language-preference.js'))assert.match(html,/language-preference\.js\?v=country-20261127/,page);
     if(html.includes('i18n.js')){
       const r2=new Set(['strony-internetowe-dla-firm.html','seo-techniczne.html','automatyzacje-ai-dla-firm.html','cafe-app.html','strony-internetowe-trojmiasto.html']);
-      const expected=page==='polityka-prywatnosci.html'?'pageviews-20261117':page==='index.html'?'services-icons-20261117':r2.has(page)?'seo-way-r2-20261117':'seo-way-20261116';
+      const expected=page==='o-nas.html'?'education-20261118':page==='polityka-prywatnosci.html'?'pageviews-20261117':page==='index.html'?'services-icons-20261117':r2.has(page)?'seo-way-r2-20261117':'seo-way-20261116';
       assert.ok(html.includes('i18n.js?v='+expected),page+' locale version mismatch');
     }
   }
-  assert.match(read('realizacje.html'),/language-preference\.js\?v=seo-way-20261116/);
+  assert.match(read('realizacje.html'),/language-preference\.js\?v=country-20261127/);
 });
 test('Sitemap pages retain Polish self-canonical and indexable HTML',()=>{
   const urls=[...read('sitemap-pages.xml').matchAll(/<loc>(https:\/\/itbonsai\.pl[^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(urls.length,15);
-  assert.equal(new Set(urls).size,15);
+  assert.equal(urls.length,14);
+  assert.equal(new Set(urls).size,14);
   for(const url of urls){
     const pathname=new URL(url).pathname;
     const file=pathname==='/'?'index.html':pathname.slice(1)+'.html';
@@ -73,7 +73,7 @@ test('Sitemap pages retain Polish self-canonical and indexable HTML',()=>{
 });
 test('Main page links directly to high-priority SEO URLs',()=>{
   const html=read('index.html');
-  for(const p of ['cennik','realizacje','strony-internetowe-gdansk',
+  for(const p of ['kontakt','realizacje','strony-internetowe-gdansk',
     'strony-internetowe-gdynia','strony-internetowe-trojmiasto',
     'strony-internetowe-dla-firm','seo-gdansk','automatyzacje-ai-dla-firm']){
     assert.ok(html.includes('href="/'+p+'"'),'Missing direct link: '+p);
