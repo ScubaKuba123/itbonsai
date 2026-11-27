@@ -72,20 +72,6 @@
     "provenance": "reports/portfolio-editorial/asset-manifest.json; real website capture"
   },
   {
-    "slug": "orbital-studio",
-    "title": "Orbital",
-    "category": "web",
-    "type": "Creative studio · Strona internetowa",
-    "status": "Strona internetowa",
-    "description": "Strona kreatywnego studia marketingowego. Kosmiczny język wizualny, ruch i mocna typografia prowadzą od idei marki do zaproszenia do współpracy.",
-    "previewSource": "assets/portfolio/orbital-1440.webp",
-    "previewWidth": 1440,
-    "previewHeight": 900,
-    "externalUrl": "https://a-w-omega.vercel.app/",
-    "interactive": true,
-    "provenance": "reports/portfolio-editorial/asset-manifest.json; real website capture"
-  },
-  {
     "slug": "morscy-wojownicy",
     "title": "Morscy Wojownicy",
     "category": "web",
@@ -140,19 +126,5 @@
     "externalUrl": "https://whip-sport.pl/",
     "interactive": true,
     "provenance": "Genuine live product image from https://whip-sport.pl/, checked 2026-11-14."
-  },
-  {
-    "slug": "viralo",
-    "title": "Viralo",
-    "category": "web",
-    "type": "Promocja profilu · Instagram",
-    "status": "Strona informacyjna",
-    "description": "Publiczna strona prezentująca jednorazowe pakiety promocji profilu na Instagramie, analizę i raportowanie. Na stronie zaznaczono, że sprzedaż nie jest jeszcze aktywna.",
-    "previewSource": "assets/portfolio/viralo-hero-urban-refined.jpg",
-    "previewWidth": 1122,
-    "previewHeight": 1402,
-    "externalUrl": "https://viralo.help/",
-    "interactive": true,
-    "provenance": "Genuine hero image from https://viralo.help/, checked 2026-11-16."
   }
 ]
