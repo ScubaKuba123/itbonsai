@@ -47,21 +47,21 @@ test('HTML references freshly versioned locale assets',()=>{
     if(html.includes('language-preference.js'))assert.match(html,/language-preference\.js\?v=country-20261127/,page);
     if(html.includes('i18n.js')){
       const r2=new Set(['strony-internetowe-dla-firm.html','seo-techniczne.html','automatyzacje-ai-dla-firm.html','cafe-app.html','strony-internetowe-trojmiasto.html']);
-      const expected=page==='o-nas.html'?'education-20261118':page==='polityka-prywatnosci.html'?'pageviews-20261117':page==='index.html'?'facts-20261127':r2.has(page)?'seo-way-r2-20261117':'seo-way-20261116';
+      const expected=page==='o-nas.html'?'education-20261118':page==='polityka-prywatnosci.html'?'pageviews-20261117':page==='index.html'?'studio-20261128':r2.has(page)?'seo-way-r2-20261117':'seo-way-20261116';
       assert.ok(html.includes('i18n.js?v='+expected),page+' locale version mismatch');
     }
   }
   assert.match(read('realizacje.html'),/language-preference\.js\?v=country-20261127/);
 });
-test('Sitemap pages retain Polish self-canonical and indexable HTML',()=>{
+test('Sitemap pages retain their intended language, self-canonical and indexable HTML',()=>{
   const urls=[...read('sitemap-pages.xml').matchAll(/<loc>(https:\/\/itbonsai\.pl[^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(urls.length,14);
-  assert.equal(new Set(urls).size,14);
+  assert.equal(urls.length,15);
+  assert.equal(new Set(urls).size,15);
   for(const url of urls){
     const pathname=new URL(url).pathname;
     const file=pathname==='/'?'index.html':pathname.slice(1)+'.html';
     const html=read(file);
-    assert.match(html,/<html\s+lang=["']pl["']/i,file);
+    assert.match(html,file==='work.html'?/<html\b[^>]*lang=["']en["']/i:/<html\b[^>]*lang=["']pl["']/i,file);
     const tags=[...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)];
     assert.equal(tags.length,1,file+' must have one canonical');
     assert.ok(tags[0][0].includes('href="'+url+'"'),file+' has wrong canonical');

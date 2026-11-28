@@ -528,7 +528,7 @@
   }
 
   try {
-    const currentTranslations = await fetch("translations-current.json?v=facts-20261127", {
+    const currentTranslations = await fetch("translations-current.json?v=studio-20261128", {
       cache: "force-cache",
     }).then((response) => (response.ok ? response.json() : null));
     if (currentTranslations) {

@@ -69,6 +69,8 @@
   en:{nav:['Home','Services','Portfolio','About','Contact'],analysis:'Free Website Analysis',consultation:'Free Consultation',home:'BonsAI Studio — home',navigation:'Main navigation',open:'Open menu',close:'Close menu',language:'Language selection',openLanguage:'Open language selection',closeLanguage:'Close language selection',polish:'Polish',logo:'BonsAI Studio logo'}
  };
  headerCopy.ja={nav:['ホーム','サービス','制作実績','私たちについて','お問い合わせ'],home:'BonsAI Studio — ホーム',navigation:'メインナビゲーション',open:'メニューを開く',close:'メニューを閉じる',language:'言語を選択',openLanguage:'言語選択を開く',closeLanguage:'言語選択を閉じる',polish:'ポーランド語',logo:'BonsAI Studio ロゴ'};
+ const studioNav={pl:['Start','Specjalizacje','Portfolio','Studio','Kontakt'],en:['Home','Expertise','Work','Studio','Contact'],ja:['ホーム','専門分野','制作実績','スタジオ','お問い合わせ']};
+ const isStudioEdition=Boolean(document.querySelector('main.studio-edition'));
  const routes=['/','/#services','/realizacje','/o-nas','/kontakt'];
  const setAttribute=(e,key,value)=>{if(e&&e.getAttribute(key)!==value)e.setAttribute(key,value);};
  const setText=(e,value)=>{
@@ -88,7 +90,9 @@
    if(location.protocol==='file:')route='/'+route.split('/').pop();
    if(route==='/index')route='/';
    if(new URL(a.href,location.href).hash==='#services')route='/#services';
-   const index=routes.indexOf(route);if(index>=0)setText(a,copy.nav[index]);
+   const index=routes.indexOf(route);
+   if(index<0)return;
+   setText(a,isStudioEdition ? studioNav[locale][index] : copy.nav[index]);
   });
   setText(header.querySelector('.home-header-cta'),'WhatsApp');
   setAttribute(header.querySelector('.bonsai-brand'),'aria-label',copy.home);

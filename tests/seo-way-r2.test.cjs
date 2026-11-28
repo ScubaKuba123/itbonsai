@@ -26,7 +26,7 @@ test('Canonical pages in sitemap have unique indexable HTML',()=>{
   assert.equal(urls.length,new Set(urls).size,'Duplicate sitemap URLs');
   for (const url of urls) {
     const file=fileFor(url), html=read(file);
-    assert.match(html,/<html\b[^>]*lang=["']pl["']/i,file);
+    assert.match(html,file==='work.html'?/<html\b[^>]*lang=["']en["']/i:/<html\b[^>]*lang=["']pl["']/i,file);
     assert.match(html,/<meta\b[^>]*name=["']robots["'][^>]*content=["']index,follow/i,file);
     assert.match(html,/<h1\b/i,file);
     const canon=[...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)];
@@ -88,7 +88,7 @@ test('Sitemap lastmod reflects meaningful updates only on R2 URLs',()=>{
     const slug=file.replace(/\.html$/,'');
     assert.ok(sitemap.includes('<loc>https://itbonsai.pl/'+slug+'</loc><lastmod>2026-11-17</lastmod>'),slug);
   }
-  assert.match(read('sitemap.xml'),/sitemap-pages\.xml<\/loc><lastmod>2026-11-17<\/lastmod>/);
+  assert.match(read('sitemap.xml'),/sitemap-pages\.xml<\/loc><lastmod>2026-11-28<\/lastmod>/);
   assert.match(read('robots.txt'),/Sitemap:\s*https:\/\/itbonsai\.pl\/sitemap\.xml/);
   assert.match(read('_redirects'),/^\/dla-biznesu \/#services 301$/m);
 });
