@@ -18,13 +18,30 @@ function fitPortfolioPreview(panel) {
   fit();
   return () => observer.disconnect();
 }
-// Lukka allows live framing on itbonsai.pl. Other origins display the recorded preview.
+document.querySelectorAll('.garden-preview-viewport').forEach(fitPortfolioPreview);
+
+// The restaurant's embedded 3D scene can render blank on phones.
 document.querySelectorAll('template[data-embed-origin]').forEach(template => {
   if (location.origin !== template.dataset.embedOrigin) return;
   const recording = template.parentElement.querySelector('[data-video-preview]');
-  recording.replaceWith(template.content.cloneNode(true));
+  const desktop = window.matchMedia('(min-width: 601px) and (pointer: fine)');
+  let livePreview;
+  let stopFitting;
+  function selectPreview() {
+    recording.hidden = desktop.matches;
+    if (desktop.matches && !livePreview) {
+      livePreview = template.content.firstElementChild.cloneNode(true);
+      template.before(livePreview);
+      stopFitting = fitPortfolioPreview(livePreview.querySelector('.garden-preview-viewport'));
+    } else if (!desktop.matches && livePreview) {
+      stopFitting?.();
+      livePreview.remove();
+      livePreview = null;
+    }
+  }
+  desktop.addEventListener('change', selectPreview);
+  selectPreview();
 });
-document.querySelectorAll('.garden-preview-viewport').forEach(fitPortfolioPreview);
 
 /* Navigation stays in semantic anchors. Preview activation never replaces the screenshot or CTA. */
 document.querySelectorAll('[data-preview-toggle]').forEach(button => {
