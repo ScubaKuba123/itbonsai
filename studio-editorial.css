@@ -6,7 +6,7 @@
   --rule: #acb7a4;
   --measure: 1152px;
 }
-.studio-spread, .work-mast, .work-footer {
+.studio-spread, .work-footer {
   box-sizing: border-box;
   width: min(calc(100% - clamp(40px, 12vw, 184px)), var(--measure));
   margin-inline: auto;
@@ -47,7 +47,7 @@
   text-underline-offset: .36em;
 }
 .studio-edition .remote-note { font-size: .88rem; font-weight: 500; color: var(--muted); }
-.studio-edition .folio-link:hover, .work-mast a:hover, .work-footer a:hover { color: #07403a; text-decoration: underline; }
+.studio-edition .folio-link:hover, .work-footer a:hover { color: #07403a; text-decoration: underline; }
 .studio-edition a:focus-visible, .contract-folio a:focus-visible { outline: 3px solid #067477; outline-offset: 4px; }
 body.bonsai-dna .studio-edition .hero.hero-living {
   min-height: 0 !important; height: auto !important;
@@ -98,14 +98,11 @@ body.bonsai-dna .studio-edition .hero.hero-living #hero-title {
 .studio-edition #collaboration .cooperation-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 2.5rem 0 0; padding: 0; width: 100%; }
 .cooperation-facts dt { color: #007b7d; }
 .cooperation-facts dd { color: #111; }
-.contract-folio { margin: 0; background: #f6f5eb; color: var(--ink); font-family: "DM Sans", Arial, sans-serif; }
+body.contract-folio.forest-theme { margin: 0; background: #f6f5eb; color: var(--ink); font-family: "DM Sans", Arial, sans-serif; }
 .contract-folio * { box-sizing: border-box; }
 .contract-folio a { color: inherit; }
-.work-mast, .work-mast nav, .work-brand, .work-footer, .work-footer .footer-legal, .intro-links { display: flex; align-items: center; gap: 1.5rem; }
-.work-mast { min-height: 80px; justify-content: space-between; border-bottom: 1px solid var(--rule); }
-.work-brand, .work-mast nav a, .work-footer a { text-decoration: none; padding-block: .75rem; }
-.work-brand { font-weight: 700; font-size: 1.15rem; gap: .5rem; }
-.work-mast nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; }
+.work-footer, .work-footer .footer-legal, .intro-links { display: flex; align-items: center; gap: 1.5rem; }
+.work-footer a { text-decoration: none; padding-block: .75rem; }
 .contract-intro { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr); align-items: center; gap: clamp(24px, 6vw, 96px); }
 .contract-intro h1 { font-size: clamp(3rem, 7vw, 6.4rem); margin-bottom: 1.1rem; }
 .contract-intro .studio-portrait { max-height: 405px; object-fit: contain; }
@@ -116,18 +113,21 @@ body.bonsai-dna .studio-edition .hero.hero-living #hero-title {
 .work-contact { border-top: 1px solid var(--rule); }
 .work-footer { justify-content: space-between; padding-block: 1.2rem; border-top: 1px solid var(--rule); }
 .work-footer .privacy-settings { color: var(--ink); }
-.work-skip { position: absolute; transform: translateY(-120%); padding: 1rem; background: white; }
+body.contract-folio.forest-theme #bonsai-header.bonsai-header,
+body.contract-folio.forest-theme #bonsai-header.bonsai-header.is-scrolled { background: #eeeedbda; backdrop-filter: blur(12px); border-bottom: 1px solid #36514322; }
+.contract-folio #availability { scroll-margin-top: 7rem; }
+.work-skip { position: fixed; left: 1rem; top: 0; z-index: 201; transform: translateY(-120%); padding: 1rem; background: white; }
 .work-skip:focus { transform: translateY(0); }
 @media (max-width: 1100px) {
   body.bonsai-shared-home main.studio-edition { padding-top: 84px; }
 }
 @media (max-width: 800px) {
-  .studio-spread, .work-mast, .work-footer { width: calc(100% - 48px); }
+  .studio-spread, .work-footer { width: calc(100% - 48px); }
   .folio-case:first-child, .folio-case:last-child { grid-template-columns: 1fr 1fr; gap: 1.6rem; }
   .folio-credits div { gap: .25rem .7rem; }
 }
 @media (max-width: 650px) {
-  .studio-spread, .work-mast, .work-footer { width: calc(100% - 40px); }
+  .studio-spread, .work-footer { width: calc(100% - 40px); }
   .studio-edition .studio-spread { padding-block: 35px; scroll-margin-top: 5rem; }
   .studio-edition .folio-series, .folio-case:first-child, .folio-case:last-child,
   .folio-columns, .collaboration-columns, .expertise-list { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -135,9 +135,6 @@ body.bonsai-dna .studio-edition .hero.hero-living #hero-title {
   .folio-case:last-child .folio-art { order: 0; }
   .studio-profile { grid-template-columns: minmax(0, 1fr); }
   .studio-profile .studio-portrait { max-width: 190px; }
-  .work-mast { flex-wrap: wrap; gap: 0; padding-top: .45rem; }
-  .work-mast nav { width: 100%; justify-content: space-between; gap: .6rem; }
-  .work-brand { padding-block: .3rem; }
   .contract-intro { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .contract-intro .studio-portrait { width: 76px; height: 86px; object-fit: cover; object-position: center 48%; grid-area: 1 / 2; justify-self: end; }
   .studio-edition .contract-intro { grid-template-columns: minmax(0, 1fr) 76px; gap: .75rem 1rem; }

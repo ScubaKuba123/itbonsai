@@ -11,19 +11,6 @@
   neo.innerHTML='<img src="/assets/neo-garden-bird.svg" alt="" width="36" height="24">';
   header.append(neo);
  }
- if(document.body.classList.contains('bonsai-shared-home')) {
-  const app=document.createElement('a');app.className='header-free-app';
-  app.href='https://nihongobonsai.pl/';app.target='_blank';app.rel='noopener noreferrer';
-  app.textContent='Apka webowa ↗';app.setAttribute('aria-label','Bonsai Office — darmowa aplikacja webowa');
-  header.querySelector('.bonsai-brand').after(app);
- }
- // Reuse the approved homepage CTA and scroll treatment on every public page.
- if(!header.querySelector('.home-header-cta')) {
-  const cta=document.createElement('a');
-  cta.className='home-header-cta';cta.href='/kontakt';
-  cta.innerHTML='Bezpłatna analiza <span aria-hidden="true">→</span>';
-  header.insertBefore(cta,header.querySelector('.bonsai-menu'));
- }
  if(!document.body.classList.contains('bonsai-shared-home')) {
   let scheduled=false;
   const update=()=>{header.classList.toggle('is-scrolled',scrollY>32);scheduled=false;};
@@ -35,12 +22,12 @@
  socials.className='header-socials';
  socials.innerHTML='<a href="https://www.facebook.com/itbonsai" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1 .3-2 2-2h2V1.5A25 25 0 0 0 15 1c-3 0-5 2-5 5v3H7v4h3v8z"/></svg></a><a href="https://www.linkedin.com/in/bonsai-studio-237749201/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4M2 9h4v13H2zm7 0h4v2c1-2 3-2 4-2 4 0 5 2 5 6v7h-4v-7c0-2-1-3-2-3-2 0-3 1-3 3v7H9z"/></svg></a>';
  header.insertBefore(socials,header.querySelector('.home-header-cta'));
- const whatsapp=header.querySelector('.home-header-cta');
- whatsapp.href='https://wa.me/48501476124';whatsapp.target='_blank';whatsapp.rel='noopener noreferrer';whatsapp.setAttribute('aria-label','WhatsApp');
  const menu=header.querySelector('.bonsai-menu');
  const nav=header.querySelector('.bonsai-navigation');
+ const navLinks=Array.from(nav.querySelectorAll('a'),link=>({link,route:link.getAttribute('href')}));
  const close=()=>{header.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');document.documentElement.classList.remove('bonsai-menu-open');};
- menu.addEventListener('click',()=>{const open=header.classList.toggle('menu-open');menu.setAttribute('aria-expanded',String(open));document.documentElement.classList.toggle('bonsai-menu-open',open);});
+ menu.addEventListener('click',()=>{const open=header.classList.toggle('menu-open');menu.setAttribute('aria-expanded',String(open));if(open)nav.querySelector('a')?.focus();document.documentElement.classList.toggle('bonsai-menu-open',open);});
+ header.querySelector('.language-switcher')?.addEventListener('click',close);
  nav.addEventListener('click',event=>{if(event.target.closest('a'))close();});
  document.addEventListener('click',event=>{if(!header.contains(event.target))close();});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&header.classList.contains('menu-open')){close();menu.focus();}});
@@ -48,7 +35,8 @@
  desktop.addEventListener('change',()=>{if(desktop.matches)close();});
  // Files opened directly from disk still navigate between sibling documents.
  if(location.protocol==='file:') header.querySelectorAll('a[href^="/"]').forEach(link=>{
-   const route=link.getAttribute('href');link.href=route==='/'?'index.html':route.slice(1)+'.html';
+   const [route, hash]=link.getAttribute('href').split('#');
+   link.href=(route==='/'?'index.html':route.slice(1)+'.html')+(hash?'#'+hash:'');
  });
  // Services retains its existing Polish/English content translations, with the
  // same language dropdown and header layout as the rest of the site.
@@ -65,13 +53,26 @@
  }
  // One header dictionary serves desktop, sticky and compact navigation.
  const headerCopy={
-  pl:{nav:['Start','Usługi','Portfolio','O nas','Kontakt'],analysis:'Bezpłatna analiza',consultation:'Bezpłatna konsultacja',home:'BonsAI Studio — strona główna',navigation:'Główna nawigacja',open:'Otwórz menu',close:'Zamknij menu',language:'Wybór języka',openLanguage:'Otwórz wybór języka',closeLanguage:'Zamknij wybór języka',polish:'Polski',logo:'Logo BonsAI Studio'},
-  en:{nav:['Home','Services','Portfolio','About','Contact'],analysis:'Free Website Analysis',consultation:'Free Consultation',home:'BonsAI Studio — home',navigation:'Main navigation',open:'Open menu',close:'Close menu',language:'Language selection',openLanguage:'Open language selection',closeLanguage:'Close language selection',polish:'Polish',logo:'BonsAI Studio logo'}
+  pl:{home:'BonsAI Studio — strona główna',navigation:'Główna nawigacja',open:'Otwórz menu',close:'Zamknij menu',language:'Wybór języka',openLanguage:'Otwórz wybór języka',closeLanguage:'Zamknij wybór języka',polish:'Polski',logo:'Logo BonsAI Studio'},
+  en:{home:'BonsAI Studio — home',navigation:'Main navigation',open:'Open menu',close:'Close menu',language:'Language selection',openLanguage:'Open language selection',closeLanguage:'Close language selection',polish:'Polish',logo:'BonsAI Studio logo'}
  };
- headerCopy.ja={nav:['ホーム','サービス','制作実績','私たちについて','お問い合わせ'],home:'BonsAI Studio — ホーム',navigation:'メインナビゲーション',open:'メニューを開く',close:'メニューを閉じる',language:'言語を選択',openLanguage:'言語選択を開く',closeLanguage:'言語選択を閉じる',polish:'ポーランド語',logo:'BonsAI Studio ロゴ'};
- const studioNav={pl:['Start','Specjalizacje','Portfolio','Studio','Kontakt'],en:['Home','Expertise','Work','Studio','Contact'],ja:['ホーム','専門分野','制作実績','スタジオ','お問い合わせ']};
- const isStudioEdition=Boolean(document.querySelector('main.studio-edition'));
- const routes=['/','/#services','/realizacje','/o-nas','/kontakt'];
+ headerCopy.ja={home:'BonsAI Studio — ホーム',navigation:'メインナビゲーション',open:'メニューを開く',close:'メニューを閉じる',language:'言語を選択',openLanguage:'言語選択を開く',closeLanguage:'言語選択を閉じる',polish:'ポーランド語',logo:'BonsAI Studio ロゴ'};
+ const labels={
+  '/realizacje':{pl:'Portfolio',en:'Work',ja:'制作実績'},
+  '/#services':{pl:'Specjalizacje',en:'Expertise',ja:'専門分野'},
+  '/o-nas':{pl:'Studio',en:'Studio',ja:'スタジオ'},
+  '/kontakt':{pl:'Kontakt',en:'Contact',ja:'お問い合わせ'}
+ };
+ const servicesLink=nav.querySelector('a[href$="#services"]');
+ function markServices(){
+  if(!servicesLink)return;
+  const target=new URL(servicesLink.href);
+  if(target.pathname===location.pathname && location.hash==='#services')servicesLink.setAttribute('aria-current','location');
+  else servicesLink.removeAttribute('aria-current');
+ }
+ addEventListener('hashchange',markServices);
+ addEventListener('pageshow',markServices);
+ markServices();
  const setAttribute=(e,key,value)=>{if(e&&e.getAttribute(key)!==value)e.setAttribute(key,value);};
  const setText=(e,value)=>{
   if(!e)return;
@@ -80,21 +81,11 @@
  };
  function localizeHeader(){
   const locale=document.documentElement.lang;
-  setText(whatsapp,'WhatsApp');
   const copy=headerCopy[locale];if(!copy)return;
   const app=header.querySelector(".header-free-app");
   setText(app,({pl:"Apka webowa ↗",en:"Web app ↗",ja:"ウェブアプリ ↗"})[locale]);
   setAttribute(app,"aria-label",({pl:"Bonsai Office — darmowa aplikacja webowa",en:"Bonsai Office — free web app",ja:"Bonsai Office — 無料ウェブアプリ"})[locale]);
-  header.querySelectorAll('.bonsai-navigation a,.bonsai-pricing-shortcut').forEach(a=>{
-   let route=new URL(a.href,location.href).pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
-   if(location.protocol==='file:')route='/'+route.split('/').pop();
-   if(route==='/index')route='/';
-   if(new URL(a.href,location.href).hash==='#services')route='/#services';
-   const index=routes.indexOf(route);
-   if(index<0)return;
-   setText(a,isStudioEdition ? studioNav[locale][index] : copy.nav[index]);
-  });
-  setText(header.querySelector('.home-header-cta'),'WhatsApp');
+  for(const {link,route} of navLinks) if(labels[route]) setText(link,labels[route][locale]);
   setAttribute(header.querySelector('.bonsai-brand'),'aria-label',copy.home);
   const logo=header.querySelector('.bonsai-brand img');
   if(logo?.getAttribute('alt'))setAttribute(logo,'alt',copy.logo);

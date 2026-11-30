@@ -65,6 +65,11 @@
 @media(prefers-reduced-motion:reduce) { #bonsai-header .bonsai-menu span { transition:none; } }
 
 /* Approved homepage header, shared across the public site. */
+@media (max-width: 360px) {
+ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header:has(.header-free-app) { padding-inline: 4px; gap: 2px; }
+ #bonsai-header .language-picker-trigger .language-picker-current-code { display: none; }
+ #bonsai-header.bonsai-header .header-neo-garden-link { margin-left: 0; }
+}
 body.bonsai-dna.forest-theme #bonsai-header.bonsai-header {
  position:fixed; inset:0 0 auto; width:100%; max-width:none; height:104px; margin:0;
  padding:0 max(36px,calc((100vw - 1320px)/2)); gap:24px;
@@ -83,7 +88,7 @@ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .bonsai-navigation>a {
  padding:10px 0; min-height:44px; font-size:15px; font-weight:600; color:#10283a;
  border:0; background:none; border-radius:0; text-decoration:none; -webkit-font-smoothing:antialiased;
 }
-body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .bonsai-navigation>a:is(:hover,[aria-current=page]) { color:#007f83; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:8px; }
+body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .bonsai-navigation>a:is(:hover,[aria-current=page],[aria-current=location]) { color:#007f83; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:8px; }
 body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .bonsai-pricing-shortcut { display:none; }
 body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta {
  display:inline-flex; align-items:center; justify-content:center; gap:12px; flex-shrink:0;
