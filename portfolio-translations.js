@@ -1,5 +1,10 @@
 window.bonsaiPortfolioCopy = {
   "en": {
+    "Lukka Gdańsk · Animowany podgląd": "Lukka Gdańsk · animated preview",
+    "Lukka Gdańsk — otwórz pełną stronę": "Lukka Gdańsk — open full website",
+    "Lukka Gdańsk — animowany podgląd strony": "Lukka Gdańsk — animated website preview",
+    "Lukka Gdańsk · interaktywny podgląd": "Lukka Gdańsk · interactive preview",
+    "Lukka Gdańsk — obracająca się pizza i nawigacja": "Lukka Gdańsk — rotating pizza and navigation",
     "IN-WEST · Animowany podgląd": "IN-WEST · Animated preview",
     "Lukka Gdańsk · strona na żywo": "Lukka Gdańsk · Live website",
     "Otwórz pełną stronę ↗": "Open full website ↗",
@@ -90,6 +95,11 @@ window.bonsaiPortfolioCopy = {
     "Formularz zapytania z typem i lokalizacją inwestycji": "Enquiry form with project type and location"
   },
   "ja": {
+    "Lukka Gdańsk · Animowany podgląd": "Lukka Gdańsk · 動画プレビュー",
+    "Lukka Gdańsk — otwórz pełną stronę": "Lukka Gdańsk — サイトを開く",
+    "Lukka Gdańsk — animowany podgląd strony": "Lukka Gdańsk — サイトの動画プレビュー",
+    "Lukka Gdańsk · interaktywny podgląd": "Lukka Gdańsk · インタラクティブプレビュー",
+    "Lukka Gdańsk — obracająca się pizza i nawigacja": "Lukka Gdańsk — 回転するピザとナビゲーション",
     "IN-WEST · Animowany podgląd": "IN-WEST · アニメーションプレビュー",
     "Lukka Gdańsk · strona na żywo": "Lukka Gdańsk · ライブサイト",
     "Otwórz pełną stronę ↗": "サイト全体を開く ↗",

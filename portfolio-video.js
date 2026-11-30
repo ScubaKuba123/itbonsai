@@ -9,9 +9,7 @@
     const video = cover.querySelector('video');
     const button = cover.querySelector('button');
     let visible = false;
-    // These explicitly animated previews start muted and retain a visible pause control.
-    // This only controls the two portfolio clips, not motion preferences on client sites.
-    let enabled = true;
+    let enabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let pending = false;
     video.muted = true;
     video.defaultMuted = true;
@@ -24,7 +22,7 @@
     }
     async function sync() {
       if (!visible || !enabled || document.hidden) { video.pause(); return; }
-      if (!video.getAttribute('src')) video.src = video.dataset.src;
+      if (video.dataset.src && !video.getAttribute('src')) video.src = video.dataset.src;
       video.muted = true;
       if (pending || !video.paused) return;
       pending = true;
@@ -35,6 +33,20 @@
       finally { pending = false; label(); }
     }
     button.addEventListener('click', () => { enabled = video.paused; sync(); });
+    const mobileSource = video.querySelector('source[media][data-poster]');
+    if (mobileSource) {
+      const mobile = window.matchMedia(mobileSource.media);
+      const desktopPoster = video.getAttribute('poster');
+      const updateFormat = () => {
+        video.poster = mobile.matches ? mobileSource.dataset.poster : desktopPoster;
+      };
+      updateFormat();
+      mobile.addEventListener('change', () => {
+        updateFormat();
+        video.load();
+        sync();
+      });
+    }
     video.addEventListener('play', label);
     video.addEventListener('pause', label);
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, {threshold:0, rootMargin:'160px 0px'}).observe(cover);

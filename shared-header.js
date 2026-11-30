@@ -58,21 +58,29 @@
  };
  headerCopy.ja={home:'BonsAI Studio — ホーム',navigation:'メインナビゲーション',open:'メニューを開く',close:'メニューを閉じる',language:'言語を選択',openLanguage:'言語選択を開く',closeLanguage:'言語選択を閉じる',polish:'ポーランド語',logo:'BonsAI Studio ロゴ'};
  const labels={
+  '/':{pl:'Start',en:'Home',ja:'ホーム'},
   '/realizacje':{pl:'Portfolio',en:'Work',ja:'制作実績'},
-  '/#services':{pl:'Specjalizacje',en:'Expertise',ja:'専門分野'},
+  '/#services':{pl:'Usługi',en:'Services',ja:'サービス'},
   '/o-nas':{pl:'Studio',en:'Studio',ja:'スタジオ'},
   '/kontakt':{pl:'Kontakt',en:'Contact',ja:'お問い合わせ'}
  };
- const servicesLink=nav.querySelector('a[href$="#services"]');
- function markServices(){
-  if(!servicesLink)return;
-  const target=new URL(servicesLink.href);
-  if(target.pathname===location.pathname && location.hash==='#services')servicesLink.setAttribute('aria-current','location');
-  else servicesLink.removeAttribute('aria-current');
+ // The homepage and its services anchor share a document but are distinct menu destinations.
+ const homeLink=navLinks.find(({route})=>route==='/').link;
+ const servicesLink=navLinks.find(({route})=>route==='/#services').link;
+ if(homeLink.hasAttribute('aria-current')){
+  function markHomeSection(){
+   if(location.hash==='#services'){
+    homeLink.removeAttribute('aria-current');
+    servicesLink.setAttribute('aria-current','location');
+   }else{
+    homeLink.setAttribute('aria-current','page');
+    servicesLink.removeAttribute('aria-current');
+   }
+  }
+  addEventListener('hashchange',markHomeSection);
+  addEventListener('pageshow',markHomeSection);
+  markHomeSection();
  }
- addEventListener('hashchange',markServices);
- addEventListener('pageshow',markServices);
- markServices();
  const setAttribute=(e,key,value)=>{if(e&&e.getAttribute(key)!==value)e.setAttribute(key,value);};
  const setText=(e,value)=>{
   if(!e)return;

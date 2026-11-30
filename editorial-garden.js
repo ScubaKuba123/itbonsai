@@ -18,6 +18,12 @@ function fitPortfolioPreview(panel) {
   fit();
   return () => observer.disconnect();
 }
+// Lukka allows live framing on itbonsai.pl. Other origins display the recorded preview.
+document.querySelectorAll('template[data-embed-origin]').forEach(template => {
+  if (location.origin !== template.dataset.embedOrigin) return;
+  const recording = template.parentElement.querySelector('[data-video-preview]');
+  recording.replaceWith(template.content.cloneNode(true));
+});
 document.querySelectorAll('.garden-preview-viewport').forEach(fitPortfolioPreview);
 
 /* Navigation stays in semantic anchors. Preview activation never replaces the screenshot or CTA. */
