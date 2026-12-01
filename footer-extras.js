@@ -6,7 +6,7 @@
     if(contact&&!contact.querySelector('.footer-contact-name')){
       const name=document.createElement('p');
       name.className='footer-contact-name';name.translate=false;
-      name.textContent='Kuba Mieroslawski';
+      name.textContent='Kuba Mierosławski';
       const heading=contact.querySelector('strong');
       if(heading)heading.after(name);else contact.prepend(name);
     }
@@ -40,7 +40,7 @@
 
 (()=>{
 function refine(){
- const f=document.querySelector('footer');if(!f||f.dataset.refinedOptions)return;f.dataset.refinedOptions='true';
+ const f=document.querySelector('footer');if(!f||!f.classList.contains('footer-refined')||f.querySelector('.footer-options'))return;
  const core=f.querySelector('.footer-core');const coreUrl=core?.href||'/kontakt';
  f.querySelectorAll('.footer-destinations,.footer-temple,.footer-core-tile,.footer-temple-tile,.footer-kodama').forEach(x=>x.remove());
  const links=document.createElement('div');links.className='footer-options';
@@ -49,5 +49,6 @@ function refine(){
  document.querySelectorAll('.kodama-corner').forEach(x=>x.remove());
 
 }
-if(document.readyState==='complete')refine();else window.addEventListener('load',refine,{once:true});
+if(document.readyState!=='complete')document.addEventListener('DOMContentLoaded',refine,{once:true});
+refine();
 })();

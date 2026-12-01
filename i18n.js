@@ -111,7 +111,7 @@
       "Technologia z praktycznym, ludzkim podejściem.":
         "Technology with a practical, human approach.",
       "Założyciel BonsAi Studio": "Founder of BonsAi Studio",
-      "Jakub Mierosławski łączy doświadczenie front-end developera z praktyką przedsiębiorcy i prowadzeniem SeaMonk.jp — szkoły nurkowania działającej w Japonii. Dzięki temu patrzy na stronę lub aplikację nie tylko jak na kod, ale jak na narzędzie codziennej pracy firmy.": "Jakub Mierosławski combines front-end development expertise with hands-on experience as an entrepreneur and owner of SeaMonk.jp, a diving school in Japan. This allows him to see a website or application not merely as code, but as a practical tool supporting everyday business.",
+      "Kuba Mierosławski łączy doświadczenie front-end developera z praktyką przedsiębiorcy i prowadzeniem SeaMonk.jp — szkoły nurkowania działającej w Japonii. Dzięki temu patrzy na stronę lub aplikację nie tylko jak na kod, ale jak na narzędzie codziennej pracy firmy.": "Kuba Mierosławski combines front-end development expertise with hands-on experience as an entrepreneur and owner of SeaMonk.jp, a diving school in Japan. This allows him to see a website or application not merely as code, but as a practical tool supporting everyday business.",
       "Od pomysłu do gotowego rozwiązania.": "From your idea to a ready solution.",
       "Strony i aplikacje": "Websites and apps",
       "Praktyka biznesowa": "Business experience",
@@ -339,7 +339,7 @@
       "Technologia z praktycznym, ludzkim podejściem.":
         "実務的で人に寄り添うテクノロジー。",
       "Założyciel BonsAi Studio": "BonsAi Studio 代表",
-      "Jakub Mierosławski łączy doświadczenie front-end developera z praktyką przedsiębiorcy i prowadzeniem SeaMonk.jp — szkoły nurkowania działającej w Japonii. Dzięki temu patrzy na stronę lub aplikację nie tylko jak na kod, ale jak na narzędzie codziennej pracy firmy.": "Jakub Mierosławskiは、フロントエンド開発の専門知識と、起業家として日本のダイビングスクールSeaMonk.jpを運営する実務経験を兼ね備えています。そのため、ウェブサイトやアプリを単なるコードではなく、日々の事業を支える実用的なツールとして設計します。",
+      "Kuba Mierosławski łączy doświadczenie front-end developera z praktyką przedsiębiorcy i prowadzeniem SeaMonk.jp — szkoły nurkowania działającej w Japonii. Dzięki temu patrzy na stronę lub aplikację nie tylko jak na kod, ale jak na narzędzie codziennej pracy firmy.": "Kuba Mierosławskiは、フロントエンド開発の専門知識と、起業家として日本のダイビングスクールSeaMonk.jpを運営する実務経験を兼ね備えています。そのため、ウェブサイトやアプリを単なるコードではなく、日々の事業を支える実用的なツールとして設計します。",
       "Strony i aplikacje": "ウェブサイトとアプリ",
       "Od pomysłu do gotowego rozwiązania.": "アイデアから公開まで直接対応。",
       "Praktyka biznesowa": "事業運営経験",
@@ -528,7 +528,7 @@
   }
 
   try {
-    const currentTranslations = await fetch("translations-current.json?v=studio-20261128", {
+    const currentTranslations = await fetch("translations-current.json?v=local-international-1", {
       cache: "force-cache",
     }).then((response) => (response.ok ? response.json() : null));
     if (currentTranslations) {

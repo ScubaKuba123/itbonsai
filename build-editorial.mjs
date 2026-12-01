@@ -11,6 +11,11 @@ for(const p of projects){
   if(!p.externalUrl?.startsWith('https://')&&!p.internalRoute)throw Error('Missing verified project destination: '+p.slug);
   if(!fs.existsSync(path.join(root,p.previewSource)))throw Error('Missing genuine screenshot: '+p.slug);
   if(!Number.isInteger(p.previewWidth)||!Number.isInteger(p.previewHeight))throw Error('Missing screenshot dimensions: '+p.slug);
+  if (p.gallery) {
+    for (const asset of [p.gallery.poster, p.gallery.video].filter(Boolean)) {
+      if (!fs.existsSync(path.join(root, asset))) throw Error('Missing gallery media: ' + asset);
+    }
+  }
 }
 function project(p,i,prefix='work'){
   const url=p.internalRoute||p.externalUrl, attrs=!p.internalRoute&&p.externalUrl?' target="_blank" rel="noopener noreferrer"':'';
@@ -32,13 +37,32 @@ if(!portfolio.includes('<!-- PROJECTS:START -->')){
  if(start<0||end<0)throw Error('Portfolio boundary missing');
  portfolio=portfolio.slice(0,start)+'<!-- PROJECTS:START --><!-- PROJECTS:END -->\n'+portfolio.slice(end);
 }
-portfolio=block(portfolio,'PROJECTS:START','PROJECTS:END','<div class="garden-projects">'+projects.map((p,i)=>project(p,i)).join('\n')+'</div>');
-portfolio=portfolio.replace(/<span aria-hidden="true">\/<\/span><button type="button" data-filter="app"[^>]*>Aplikacje<\/button>/,'');
-write('realizacje.html',portfolio);
+function galleryCard(p) {
+  const {poster, video, caption, openExternally} = p.gallery;
+  const image = video
+    ? `<video width="720" height="450" muted loop playsinline preload="none" poster="${esc(poster)}" data-src="${esc(video)}" aria-label="${esc(p.title)}"></video>
+        <button class="garden-video-control" type="button" aria-pressed="false" hidden>Odtwórz podgląd</button>`
+    : `<img src="${esc(poster)}" width="720" height="450" loading="lazy" decoding="async" alt="">`;
+  const source = p.sourceUrl ? `<a class="gallery-credit" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : '';
+  return `<article class="gallery-project" id="${esc(p.slug)}">
+    <figure class="project-art"${video ? ' data-video-preview' : ''}>${image}</figure>
+    <div class="gallery-caption"><h2>${esc(p.title)}</h2>
+      <a class="gallery-open" data-project="${esc(p.slug)}" href="${esc(p.externalUrl)}"${openExternally ? '' : ' data-live-preview'} target="_blank" rel="noopener noreferrer"><span>${openExternally ? 'Pełna strona' : 'Zobacz podgląd'}</span><span aria-hidden="true"> ↗</span></a>
+    </div>
+    <p class="gallery-detail">${esc(caption)}</p>${source}
+  </article>`;
+}
+const gallery = projects.filter(p => p.gallery).sort((a,b) => a.gallery.order - b.gallery.order);
+portfolio = block(portfolio, 'PROJECTS:START', 'PROJECTS:END', '<div class="project-gallery">\n' + gallery.map(galleryCard).join('\n') + '\n</div>');
+write('realizacje.html', portfolio);
+if (process.argv.includes('--portfolio')) process.exit(0);
 let home=read('index.html');
+// The current homepage owns its Echo feature. Only older homepages use a generated project.
+if (!home.includes('id="home-echo-title"')) {
 if(!home.includes('<!-- FEATURED:START -->'))home=home.replace(/<section class="portfolio section"[\s\S]*?<\/section>/,'<!-- FEATURED:START --><!-- FEATURED:END -->');
 home=block(home,'FEATURED:START','FEATURED:END',`<section class="garden-featured" id="portfolio" aria-label="Nasze realizacje"><p class="garden-kicker">Nasze realizacje</p>${project(projects.find(p=>p.slug==='seamonk'),1,'home')}<a class="garden-project-link" href="/realizacje">Zobacz wszystkie realizacje →</a></section>`);
 write('index.html',home);
+}
 // Normalize every external navigation anchor and generate all SeaMonk destinations from the canonical project record.
 const sea=projects.find(p=>p.slug==='seamonk');
 for(const file of fs.readdirSync(root).filter(n=>n.endsWith('.html'))){

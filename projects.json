@@ -12,7 +12,13 @@
     "externalUrl": "https://bangingo-client-choice.vercel.app/pearl-aurora.html",
     "sourceUrl": "https://github.com/ScubaKuba123/bangingo",
     "interactive": true,
-    "provenance": "Actual browser capture of the final Pearl Aurora edition, 2026-10-25."
+    "provenance": "Actual browser capture of the final Pearl Aurora edition, 2026-10-25.",
+    "gallery": {
+      "order": 2,
+      "caption": "Animowana rzeka prowadzi przez propozycje wyjazdów po Polsce.",
+      "poster": "assets/portfolio/bangingo-gallery.webp",
+      "video": "assets/portfolio/bangingo-gallery.webm"
+    }
   },
   {
     "slug": "aris",
@@ -26,7 +32,13 @@
     "previewHeight": 900,
     "externalUrl": "https://aris-premium-konfigurator.vercel.app/",
     "interactive": true,
-    "provenance": "Live production screenshot, Zorza theme, 2026-10-25"
+    "provenance": "Live production screenshot, Zorza theme, 2026-10-25",
+    "gallery": {
+      "order": 3,
+      "caption": "Rozsuń warstwy oprawy i sprawdź, jak rama, szkło i passe-partout wyglądają razem.",
+      "poster": "assets/portfolio/aris-gallery.webp",
+      "video": "assets/portfolio/aris-gallery.webm"
+    }
   },
   {
     "slug": "lukka-gdansk",
@@ -40,14 +52,21 @@
     "previewHeight": 900,
     "externalUrl": "https://lukkagdansk.pl/",
     "interactive": true,
-    "provenance": "reports/portfolio-editorial/asset-manifest.json; real website capture"
+    "provenance": "reports/portfolio-editorial/asset-manifest.json; real website capture",
+    "gallery": {
+      "order": 1,
+      "caption": "Menu gdańskiej restauracji ukryte w sześciu kawałkach obracającej się pizzy.",
+      "poster": "assets/portfolio/lukka-gallery.webp",
+      "video": "assets/portfolio/lukka-gallery.webm",
+      "openExternally": true
+    }
   },
   {
     "slug": "seamonk",
     "title": "SeaMonk.jp",
     "category": "web",
     "type": "Okinawa · Diving · EN / JP",
-    "status": "Interaktywna rekonstrukcja",
+    "status": "Strona szkoły nurkowania",
     "description": "Wielojęzyczna strona szkoły nurkowania na Okinawie, zaprojektowana tak, aby w przejrzysty sposób prowadzić użytkownika przez ofertę kursów, nurkowania rekreacyjne, lokalne spoty oraz kontakt. Projekt łączy klimat miejsca z czytelną strukturą i wygodnym doświadczeniem dla odbiorców anglo- i japońskojęzycznych.",
     "previewSource": "assets/seamonk-gallery-4.webp",
     "previewWidth": 1600,
@@ -55,7 +74,12 @@
     "externalUrl": "https://seamonk-portfolio-recreation.scubakuba698.chatgpt.site/",
     "interactive": true,
     "provenance": "Existing genuine SeaMonk website screenshot with navigation, hero and original logo. Live domain parked at GoDaddy on 2026-09-26.",
-    "internalRoute": "/seamonk"
+    "internalRoute": "/seamonk",
+    "gallery": {
+      "order": 4,
+      "caption": "Kursy i miejsca nurkowe na Okinawie po angielsku i japońsku.",
+      "poster": "assets/portfolio/seamonk-studio-1280.webp"
+    }
   },
   {
     "slug": "sklep-z-zabawkami",
@@ -111,7 +135,12 @@
     "previewHeight": 900,
     "externalUrl": "https://steel-company-2.vercel.app/",
     "interactive": true,
-    "provenance": "reports/portfolio-editorial/asset-manifest.json; real website capture"
+    "provenance": "reports/portfolio-editorial/asset-manifest.json; real website capture",
+    "gallery": {
+      "order": 6,
+      "caption": "Oferta produkcji stalowej i realizacje dla klientów przemysłowych.",
+      "poster": "assets/portfolio/forge-1440.webp"
+    }
   },
   {
     "slug": "whip-sport",
@@ -125,6 +154,30 @@
     "previewHeight": 1022,
     "externalUrl": "https://whip-sport.pl/",
     "interactive": true,
-    "provenance": "Genuine live product image from https://whip-sport.pl/, checked 2026-11-14."
+    "provenance": "Genuine live product image from https://whip-sport.pl/, checked 2026-11-14.",
+    "gallery": {
+      "order": 7,
+      "caption": "Katalog polskiej pracowni. Wybierz wyposażenie, materiał i kolor.",
+      "poster": "assets/portfolio/whip-sport-studio-1280.webp"
+    }
+  },
+  {
+    "slug": "in-west",
+    "title": "IN-WEST",
+    "category": "web",
+    "type": "Finanse",
+    "status": "Strona internetowa",
+    "description": "Ubezpieczenia, leasing i finansowanie w jednym miejscu. Projekt dla doradców z Sopotu.",
+    "previewSource": "assets/portfolio/inwest-motion-current-v2.webp",
+    "externalUrl": "https://itbonsai-ocean-review.scubakuba698.chatgpt.site/",
+    "previewWidth": 1280,
+    "previewHeight": 900,
+    "interactive": true,
+    "gallery": {
+      "order": 5,
+      "caption": "Ubezpieczenia, leasing i finansowanie w jednym miejscu. Projekt dla doradców z Sopotu.",
+      "poster": "assets/portfolio/inwest-motion-current-v2.webp",
+      "video": "assets/portfolio/inwest-motion-current-v2.webm"
+    }
   }
 ]
