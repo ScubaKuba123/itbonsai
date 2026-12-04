@@ -88,7 +88,7 @@ test('Sitemap lastmod reflects meaningful updates only on R2 URLs',()=>{
     const slug=file.replace(/\.html$/,'');
     assert.ok(sitemap.includes('<loc>https://itbonsai.pl/'+slug+'</loc><lastmod>2026-11-17</lastmod>'),slug);
   }
-  assert.match(read('sitemap.xml'),/sitemap-pages\.xml<\/loc><lastmod>2026-11-28<\/lastmod>/);
+  assert.match(read('sitemap.xml'),/sitemap-pages\.xml<\/loc><lastmod>2026-12-04<\/lastmod>/);
   assert.match(read('robots.txt'),/Sitemap:\s*https:\/\/itbonsai\.pl\/sitemap\.xml/);
   assert.match(read('_redirects'),/^\/dla-biznesu \/#services 301$/m);
 });

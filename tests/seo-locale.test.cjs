@@ -54,8 +54,9 @@ test('HTML references freshly versioned locale assets',()=>{
 });
 test('Sitemap pages retain their intended language, self-canonical and indexable HTML',()=>{
   const urls=[...read('sitemap-pages.xml').matchAll(/<loc>(https:\/\/itbonsai\.pl[^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(urls.length,15);
-  assert.equal(new Set(urls).size,15);
+  assert.equal(urls.length,16);
+  assert.equal(new Set(urls).size,urls.length);
+  assert.ok(urls.includes('https://itbonsai.pl/faq'));
   for(const url of urls){
     const pathname=new URL(url).pathname;
     const file=pathname==='/'?'index.html':pathname.slice(1)+'.html';
