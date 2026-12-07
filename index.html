@@ -127,16 +127,23 @@
         <a class="folio-link" href="/realizacje">Pełne portfolio<span aria-hidden="true"> ↗</span></a>
       </div>
       <div class="latest-projects">
-        <article>
+        <article class="latest-motion" data-motion-preview="WHIP-SPORT">
           <a class="latest-project" href="/realizacje#whip-sport">
-            <img src="/assets/portfolio/whip-sport-studio-1280.webp" srcset="/assets/portfolio/whip-sport-studio-640.webp 640w, /assets/portfolio/whip-sport-studio-1280.webp 1280w" sizes="(max-width: 650px) 90vw, (max-width: 1300px) 44vw, 550px" width="1280" height="797" loading="lazy" decoding="async" alt="">
+            <picture>
+              <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/assets/portfolio/whip-sport-card-400.webp 400w, /assets/portfolio/whip-sport-card.webp 640w" sizes="(max-width: 650px) 88vw, (max-width: 1300px) 44vw, 555px">
+              <img src="/assets/portfolio/whip-sport-studio-1280.webp" width="640" height="400" loading="lazy" decoding="async" alt="">
+            </picture>
             <h3><span translate="no">WHIP-SPORT</span> <span aria-hidden="true">↗</span></h3>
             <p>Katalog produktów manufaktury</p>
           </a>
+          <button class="studio-film-control" type="button" translate="no" hidden>Odtwórz podgląd</button>
         </article>
-        <article class="latest-motion" data-video-preview>
+        <article class="latest-motion" data-motion-preview="Bangingo">
           <a class="latest-project" href="/realizacje#bangingo">
-            <video width="896" height="560" muted loop playsinline preload="none" poster="/assets/portfolio/bangingo-tour.webp" data-src="/assets/portfolio/bangingo-tour.mp4" aria-label="Bangingo"></video>
+            <picture>
+              <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/assets/portfolio/bangingo-card-400.webp 400w, /assets/portfolio/bangingo-card.webp 640w" sizes="(max-width: 650px) 88vw, (max-width: 1300px) 44vw, 555px">
+              <img src="/assets/portfolio/bangingo-tour.webp" width="640" height="400" loading="lazy" decoding="async" alt="">
+            </picture>
             <h3><span translate="no">Bangingo</span> <span aria-hidden="true">↗</span></h3>
             <p>Animowana rzeka prowadzi przez propozycje wyjazdów po Polsce.</p>
           </a>
@@ -183,7 +190,7 @@
 </main>
   <script defer src="script.js?v=4efe4c2e42f3"></script><script src="subpages.js?v=footer-info-20261106" defer></script><script src="i18n.js?v=home-latest-1" defer></script>
 <script src="forest-theme.js?v=36d56583a3a7" defer></script>
-<script src="/kami.js?v=floating-final-20261115" defer></script><script src="/kami-contact.js?v=20261106h" defer></script><script src="/home-echo.js?v=home-sunlight-20261116" defer></script><script src="/echo-blueprint.js?v=studies-motion-20261116" defer></script><script src="/portfolio-video.js?v=motion-20261207" defer></script>
+<script src="/kami.js?v=floating-final-20261115" defer></script><script src="/kami-contact.js?v=20261106h" defer></script><script src="/home-echo.js?v=home-sunlight-20261116" defer></script><script src="/echo-blueprint.js?v=studies-motion-20261116" defer></script><script src="/project-card-motion.js?v=1" defer></script>
 </body>
 </html>
 

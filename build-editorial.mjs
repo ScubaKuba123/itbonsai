@@ -12,7 +12,7 @@ for(const p of projects){
   if(!fs.existsSync(path.join(root,p.previewSource)))throw Error('Missing genuine screenshot: '+p.slug);
   if(!Number.isInteger(p.previewWidth)||!Number.isInteger(p.previewHeight))throw Error('Missing screenshot dimensions: '+p.slug);
   if (p.gallery) {
-    for (const asset of [p.gallery.poster, p.gallery.video].filter(Boolean)) {
+    for (const asset of [p.gallery.poster, p.gallery.animation, smallAnimation(p.gallery.animation)]) {
       if (!fs.existsSync(path.join(root, asset))) throw Error('Missing gallery media: ' + asset);
     }
   }
@@ -37,15 +37,19 @@ if(!portfolio.includes('<!-- PROJECTS:START -->')){
  if(start<0||end<0)throw Error('Portfolio boundary missing');
  portfolio=portfolio.slice(0,start)+'<!-- PROJECTS:START --><!-- PROJECTS:END -->\n'+portfolio.slice(end);
 }
+function smallAnimation(asset) {
+  return asset.replace(/\.webp$/, '-400.webp');
+}
 function galleryCard(p) {
-  const {poster, video, caption, openExternally} = p.gallery;
-  const image = video
-    ? `<video width="720" height="450" muted loop playsinline preload="none" poster="${esc(poster)}" data-src="${esc(video)}" aria-label="${esc(p.title)}"></video>
-        <button class="garden-video-control" type="button" aria-pressed="false" hidden>Odtwórz podgląd</button>`
-    : `<img src="${esc(poster)}" width="720" height="450" loading="lazy" decoding="async" alt="">`;
+  const {poster, animation, caption, openExternally} = p.gallery;
+  const image = `<picture>
+        <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="${esc(smallAnimation(animation))} 400w, ${esc(animation)} 640w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1377px) 44vw, 600px">
+        <img src="${esc(poster)}" width="640" height="400" loading="lazy" decoding="async" alt="">
+      </picture>
+      <button class="garden-video-control" type="button" translate="no" hidden>Odtwórz podgląd</button>`;
   const source = p.sourceUrl ? `<a class="gallery-credit" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : '';
   return `<article class="gallery-project" id="${esc(p.slug)}">
-    <figure class="project-art"${video ? ' data-video-preview' : ''}>${image}</figure>
+    <figure class="project-art" data-motion-preview="${esc(p.title)}">${image}</figure>
     <div class="gallery-caption"><h2>${esc(p.title)}</h2>
       <a class="gallery-open" data-project="${esc(p.slug)}" href="${esc(p.externalUrl)}"${openExternally ? '' : ' data-live-preview'} target="_blank" rel="noopener noreferrer"><span>${openExternally ? 'Pełna strona' : 'Zobacz podgląd'}</span><span aria-hidden="true"> ↗</span></a>
     </div>
