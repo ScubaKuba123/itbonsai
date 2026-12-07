@@ -60,27 +60,10 @@
  const labels={
   '/':{pl:'Start',en:'Home',ja:'ホーム'},
   '/realizacje':{pl:'Portfolio',en:'Work',ja:'制作実績'},
-  '/#services':{pl:'Usługi',en:'Services',ja:'サービス'},
+  '/faq':{pl:'FAQ',en:'FAQ',ja:'よくある質問'},
   '/o-nas':{pl:'Studio',en:'Studio',ja:'スタジオ'},
   '/kontakt':{pl:'Kontakt',en:'Contact',ja:'お問い合わせ'}
  };
- // The homepage and its services anchor share a document but are distinct menu destinations.
- const homeLink=navLinks.find(({route})=>route==='/').link;
- const servicesLink=navLinks.find(({route})=>route==='/#services').link;
- if(homeLink.hasAttribute('aria-current')){
-  function markHomeSection(){
-   if(location.hash==='#services'){
-    homeLink.removeAttribute('aria-current');
-    servicesLink.setAttribute('aria-current','location');
-   }else{
-    homeLink.setAttribute('aria-current','page');
-    servicesLink.removeAttribute('aria-current');
-   }
-  }
-  addEventListener('hashchange',markHomeSection);
-  addEventListener('pageshow',markHomeSection);
-  markHomeSection();
- }
  const setAttribute=(e,key,value)=>{if(e&&e.getAttribute(key)!==value)e.setAttribute(key,value);};
  const setText=(e,value)=>{
   if(!e)return;

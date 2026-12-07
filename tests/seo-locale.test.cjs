@@ -46,7 +46,7 @@ test('HTML references freshly versioned locale assets',()=>{
     const html=read(page);
     if(html.includes('language-preference.js'))assert.match(html,/language-preference\.js\?v=country-20261127/,page);
     if(html.includes('i18n.js')){
-      const expected='local-international-1';
+      const expected='home-latest-1';
       assert.ok(html.includes('i18n.js?v='+expected),page+' locale version mismatch');
     }
   }
