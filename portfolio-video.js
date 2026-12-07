@@ -9,8 +9,8 @@
     const video = cover.querySelector('video');
     const button = cover.querySelector('button');
     let visible = false;
-    let enabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let pending = false;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let enabled = !motionPreference.matches;
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
@@ -18,21 +18,22 @@
     function label() {
       const text = labels[document.documentElement.lang.split('-')[0]] || labels.en;
       button.textContent = text[video.paused ? 0 : 1];
+      button.setAttribute('aria-label', button.textContent + ' — ' + video.getAttribute('aria-label'));
       button.setAttribute('aria-pressed', String(!video.paused));
     }
     async function sync() {
       if (!visible || !enabled || document.hidden) { video.pause(); return; }
       if (video.dataset.src && !video.getAttribute('src')) video.src = video.dataset.src;
       video.muted = true;
-      if (pending || !video.paused) return;
-      pending = true;
+      if (!video.paused) return;
       try {
         await video.play();
         if (!visible || !enabled || document.hidden) video.pause();
       } catch { /* Autoplay restrictions leave a working manual play control. */ }
-      finally { pending = false; label(); }
+      finally { label(); }
     }
     button.addEventListener('click', () => { enabled = video.paused; sync(); });
+    motionPreference.addEventListener('change', event => { enabled = !event.matches; sync(); });
     const mobileSource = video.querySelector('source[media][data-poster]');
     if (mobileSource) {
       const mobile = window.matchMedia(mobileSource.media);

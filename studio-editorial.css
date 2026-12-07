@@ -75,6 +75,17 @@ body.bonsai-dna .studio-edition .hero.hero-living #hero-title {
 .studio-edition .latest-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); }
 .studio-edition .latest-project { display: block; color: var(--ink); text-decoration: none; }
 .studio-edition .latest-project img { display: block; width: 100%; height: auto; }
+.latest-motion video, .folio-art video { display: block; width: 100%; height: auto; }
+.studio-film-control {
+  display: inline-flex; align-items: center; gap: .45em; min-height: 44px;
+  padding: 0 .25rem; border: 0; background: transparent; color: #15574e;
+  font: 600 .875rem/1.35 "DM Sans", sans-serif; cursor: pointer;
+}
+.studio-film-control::before { content: "▶"; font-size: .75em; }
+.studio-film-control[aria-pressed="true"]::before { content: "Ⅱ"; }
+.studio-film-control[hidden] { display: none; }
+.studio-film-control:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.folio-art .studio-film-control { padding-inline: .8rem; }
 .studio-edition #selected-work .latest-project h3 { margin: .8rem 0 0; font-size: clamp(1.25rem, 2vw, 1.65rem); }
 .studio-edition .latest-project h3 [aria-hidden] { color: var(--accent); font-size: .75em; }
 .studio-edition .latest-project p { margin: .25rem 0 0; font-size: 1rem; }

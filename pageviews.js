@@ -1,17 +1,25 @@
 (() => {
   let sent = false, timer, data;
   const copy = {
-    pl: {title:'Odsłony od', note:'Zarejestrowane odsłony od uruchomienia licznika. Ponowne otwarcie podstrony też jest odsłoną. To nie liczba unikalnych osób; znane roboty są pomijane.'},
-    en: {title:'Page views since', note:'Recorded page views since this counter started. Reloading a page counts again. This is not a unique visitor count; known bots are excluded.'},
-    ja: {title:'集計開始日', note:'カウンター開始後に記録されたページ閲覧数です。再読み込みも含まれます。訪問者の実人数ではありません。既知のボットは除外します。'}
+    pl: {unit:'Odsłony strony', title:'Odsłony od', note:'Licznik obejmuje wszystkie podstrony. Każde kolejne otwarcie lub odświeżenie strony przez tę samą osobę może zwiększyć wynik.'},
+    en: {unit:'Page views', title:'Page views since', note:'Total views across the website. One person can account for several views, including page reloads.'},
+    ja: {unit:'総閲覧数', title:'集計開始日', note:'サイト全体のページ閲覧数です。同じ人が複数のページを開いた場合や、ページを再読み込みした場合も含みます。'}
   };
   function render() {
     const el = document.querySelector('.visitor-paper'); if (!el || !data) return;
     const lang = document.documentElement.lang.split('-')[0], t = copy[lang] || copy.en;
     el.hidden = false;
     el.querySelector('.visitor-paper-number').textContent = new Intl.NumberFormat(lang).format(data.total);
+    const summary = el.querySelector('summary');
+    let unit = summary.querySelector('.visitor-paper-unit');
+    if (!unit) {
+      unit = document.createElement('span');
+      unit.className = 'visitor-paper-unit';
+      summary.append(unit);
+    }
+    unit.textContent = t.unit;
     const label = `${t.title} ${new Intl.DateTimeFormat(lang).format(new Date(data.since))}`;
-    el.querySelector('summary').setAttribute('aria-label', `${data.total} · ${label}`);
+    summary.setAttribute('aria-label', `${t.unit}: ${data.total} · ${label}`);
     el.querySelector('.visitor-paper-info strong').textContent = label;
     el.querySelector('.visitor-paper-info p').textContent = t.note;
   }

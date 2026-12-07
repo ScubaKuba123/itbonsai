@@ -20,8 +20,23 @@ test('zero baseline, exact increments, reads do not count, schema rerun never re
 });
 test('foreign requests, previews, known robots and unsupported methods cannot increment',async()=>{
  const {db,call}=fixture();
- for(const r of [await call('POST'),await call('POST',{...headers,Origin:'https://other.example'}),await call('POST',{...headers,'User-Agent':'Googlebot'}),await call('POST',headers,'https://preview.itbonsai.pages.dev/api/pageviews')])assert.equal(r.status,403);
+ for(const r of [await call('POST'),await call('POST',{...headers,Origin:'https://other.example'}),await call('POST',{...headers,'Sec-Fetch-Site':'cross-site'}),await call('POST',headers,'https://preview.itbonsai.pages.dev/api/pageviews')])assert.equal(r.status,403);
+ for(const userAgent of ['Googlebot','HeadlessChrome']){
+   const ignored=await call('POST',{...headers,'User-Agent':userAgent});
+   assert.equal(ignored.status,200);
+   assert.equal((await ignored.json()).total,0);
+ }
  assert.equal((await call('PUT')).status,405);assert.equal((await (await call()).json()).total,0);db.close();
+});
+test('a same-origin browser can count when optional fetch metadata is unavailable',async()=>{
+ const {db,call}=fixture();
+ const compatible={...headers};
+ delete compatible['Sec-Fetch-Site'];
+ assert.equal((await (await call('POST',compatible)).json()).total,1);
+ delete compatible.Origin;
+ assert.equal((await call('POST',compatible)).status,403);
+ assert.equal((await (await call()).json()).total,1);
+ db.close();
 });
 test('database outage gives no invented number',async()=>{const r=await onRequest({request:new Request('https://itbonsai.pl/api/pageviews'),env:{}});assert.equal(r.status,503);assert.equal((await r.json()).total,undefined);});
 test('frontend never counts preview and counts visible production document at most once',async()=>{

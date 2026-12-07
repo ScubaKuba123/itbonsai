@@ -16,8 +16,8 @@
     "gallery": {
       "order": 2,
       "caption": "Animowana rzeka prowadzi przez propozycje wyjazdów po Polsce.",
-      "poster": "assets/portfolio/bangingo-gallery.webp",
-      "video": "assets/portfolio/bangingo-gallery.webm"
+      "poster": "assets/portfolio/bangingo-tour.webp",
+      "video": "assets/portfolio/bangingo-tour.mp4"
     }
   },
   {
@@ -56,8 +56,8 @@
     "gallery": {
       "order": 1,
       "caption": "Menu gdańskiej restauracji ukryte w sześciu kawałkach obracającej się pizzy.",
-      "poster": "assets/portfolio/lukka-gallery.webp",
-      "video": "assets/portfolio/lukka-gallery.webm",
+      "poster": "assets/portfolio/lukka-tour.webp",
+      "video": "assets/portfolio/lukka-tour.mp4",
       "openExternally": true
     }
   },
