@@ -116,7 +116,7 @@ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .language-picker-curre
  body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .bonsai-brand { gap:8px; }
  body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .bonsai-brand img { width:39px; height:39px; }
  body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .bonsai-wordmark { font-size:16px; }
- body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta { display:none; }
+ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:0; border-radius:50%; background:#286b43; }
 }
 @media(prefers-reduced-motion:reduce) {
  body.bonsai-dna.forest-theme #bonsai-header.bonsai-header,
@@ -137,3 +137,6 @@ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta:hover
  body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .bonsai-navigation { max-height:calc(100dvh - 90px); overscroll-behavior:contain; }
 }
 body.bonsai-dna.forest-theme #bonsai-header.bonsai-header:has(.header-free-app) .bonsai-brand {margin-right:0} #bonsai-header .header-free-app {position:relative;display:flex;align-items:center;min-height:44px;flex-shrink:0;margin-right:auto;padding:0 12px;border-radius:16px 16px 16px 3px;background:linear-gradient(115deg,#008e90,#28c9c0);color:white;font:600 12px/1.2 var(--dna-body,sans-serif);white-space:nowrap} #bonsai-header .header-free-app:focus-visible{outline:3px solid #007f83;outline-offset:3px}@media(max-width:1250px) and (min-width:601px){body.bonsai-dna.forest-theme #bonsai-header.bonsai-header:has(.header-free-app) .bonsai-wordmark{display:none}}@media(max-width:600px){#bonsai-header .header-free-app{font-size:10px;padding-inline:7px}#bonsai-header:has(.header-free-app) .header-socials{display:none}}
+
+body.bonsai-dna.forest-theme #bonsai-header .home-header-cta .whatsapp-icon { display:none; }
+@media(max-width:600px) { body.bonsai-dna.forest-theme #bonsai-header .home-header-cta .whatsapp-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; } body.bonsai-dna.forest-theme #bonsai-header .home-header-cta .whatsapp-icon { display:block; width:25px; height:25px; } }
