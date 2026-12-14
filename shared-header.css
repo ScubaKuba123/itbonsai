@@ -95,6 +95,9 @@ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta {
  height:48px; padding:0 21px; border-radius:999px; color:white; background:#008e90;
  font-size:15px; font-weight:600; white-space:nowrap; transition:filter .25s;
 }
+body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-whatsapp-icon { display:grid; place-items:center; width:20px; height:20px; flex:0 0 20px; }
+body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-whatsapp-icon svg { display:block; width:20px; height:20px; fill:currentColor; }
+body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-whatsapp-icon svg path:first-child { fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta:hover { filter:brightness(1.06); }
 body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .language-picker-trigger { min-width:38px; padding:8px 4px; border-color:transparent; background:transparent; }
 body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .language-picker-current-flag { display:none!important; }
@@ -118,14 +121,20 @@ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .language-picker-curre
  body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .bonsai-wordmark { font-size:16px; }
  body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:0; border-radius:50%; background:#286b43; }
 }
+@media(max-width:600px) {
+ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; min-width:44px; padding:0; gap:0; overflow:hidden; font-size:0; }
+ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta::before { content:none!important; display:none!important; background:none!important; }
+ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta .home-header-whatsapp-icon { display:grid!important; place-items:center; position:static; width:24px; height:24px; flex:0 0 24px; margin:0; padding:0; transform:none; }
+ body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta .home-header-whatsapp-icon svg { display:block; position:static; width:24px; height:24px; margin:0; transform:none; }
+}
 @media(prefers-reduced-motion:reduce) {
  body.bonsai-dna.forest-theme #bonsai-header.bonsai-header,
  body.bonsai-dna.forest-theme :is(.home-header-cta,.hero-actions a) span { transition:none; }
 }
 
 body.bonsai-dna.forest-theme:not(.bonsai-shared-home):not(:has(.bonsai-entry)) { padding-top:104px; }
-body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta span { display:inline-block; transition:transform .25s; }
-body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta:hover span { transform:translateX(3px); }
+body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-whatsapp-icon { transition:transform .25s; }
+body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta:hover .home-header-whatsapp-icon { transform:translateX(2px); }
 @media(max-width:1100px) { body.bonsai-dna.forest-theme:not(.bonsai-shared-home):not(:has(.bonsai-entry)) { padding-top:84px; } }
 @media(max-width:600px) { body.bonsai-dna.forest-theme:not(.bonsai-shared-home):not(:has(.bonsai-entry)) { padding-top:80px; } }
 @media(prefers-reduced-motion:reduce) { body.bonsai-dna.forest-theme #bonsai-header.bonsai-header .home-header-cta span { transition:none; } }

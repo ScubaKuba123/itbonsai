@@ -22,6 +22,13 @@
  socials.className='header-socials';
  socials.innerHTML='<a href="https://www.facebook.com/itbonsai" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1 .3-2 2-2h2V1.5A25 25 0 0 0 15 1c-3 0-5 2-5 5v3H7v4h3v8z"/></svg></a><a href="https://www.linkedin.com/in/bonsai-studio-237749201/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4M2 9h4v13H2zm7 0h4v2c1-2 3-2 4-2 4 0 5 2 5 6v7h-4v-7c0-2-1-3-2-3-2 0-3 1-3 3v7H9z"/></svg></a>';
  header.insertBefore(socials,header.querySelector('.home-header-cta'));
+ const whatsapp=header.querySelector('.home-header-cta');
+ whatsapp.href='https://wa.me/48501476124';whatsapp.target='_blank';whatsapp.rel='noopener noreferrer';whatsapp.setAttribute('aria-label','WhatsApp');
+ whatsapp.replaceChildren(document.createTextNode('WhatsApp '));
+ const whatsappIcon=document.createElement('span');
+ whatsappIcon.className='home-header-whatsapp-icon';whatsappIcon.setAttribute('aria-hidden','true');
+ whatsappIcon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 21l4.8-1.2A8.7 8.7 0 1 0 12 3.2Z"/><path d="M8.2 7.5c-.4 0-.8.2-1.1.6-.4.5-.8 1.3-.6 2.4.2 1.3 1.1 2.8 2.6 4.3 1.6 1.6 3.1 2.3 4.4 2.5 1 .2 1.8-.2 2.3-.6.4-.3.6-.7.6-1.1 0-.2-.1-.4-.4-.5l-2.2-1.1c-.2-.1-.4-.1-.6.1l-.8 1c-.1.1-.3.2-.5.1-1.4-.6-2.6-1.8-3.2-3.2-.1-.2 0-.4.1-.5l.8-.9c.2-.2.2-.4.1-.6L8.7 7.9c-.1-.3-.3-.4-.5-.4Z"/></svg>';
+ whatsapp.append(whatsappIcon);
  const menu=header.querySelector('.bonsai-menu');
  const nav=header.querySelector('.bonsai-navigation');
  const navLinks=Array.from(nav.querySelectorAll('a'),link=>({link,route:link.getAttribute('href')}));
